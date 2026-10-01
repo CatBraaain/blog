@@ -1,6 +1,6 @@
 <script lang="ts">
   import { searchResult } from "$/lib/hooks/use-search-result.svelte";
-  import Post from "$lib/components/post/Post.svelte";
+  import IndexPost from "$lib/components/post/IndexPost.svelte";
   import {
     Empty,
     EmptyDescription,
@@ -24,15 +24,10 @@
 <div class={cn("flex flex-col gap-5")}>
   {#if $searchResult.length > 0}
     <Pagination {totalPage} {currentPage}></Pagination>
-    <ul class="flex flex-col gap-5">
+    <ul class="m-0 flex list-none flex-col gap-4 p-0">
       {#each pagedResult as postMeta (postMeta.slug)}
-        <li>
-          <Post
-            {postMeta}
-            titleLink={`/posts/${postMeta.slug}`}
-            showDescription={true}
-            showImage={false}
-          />
+        <li class="min-w-0" data-post={postMeta.slug}>
+          <IndexPost {postMeta} />
         </li>
       {/each}
     </ul>

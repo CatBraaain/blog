@@ -20,10 +20,10 @@
     ]}
     data-pagefind-ignore="all"
   >
-    <section class={"w-full md:w-1/3"}>
+    <section class="min-w-0 w-full md:w-60 md:shrink-0" aria-label="検索">
       <Search />
     </section>
-    <section class={"w-full md:w-2/3"}>
+    <section class="@container min-w-0 w-full md:w-auto md:flex-1" aria-label="記事一覧">
       <SearchResult />
     </section>
   </div>

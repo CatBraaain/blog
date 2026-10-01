@@ -21,6 +21,10 @@ test("shows the empty state when filters match nothing", async ({ page }) => {
   await expect(page.getByText("No articles found", { exact: true })).toBeVisible({
     timeout: 15000,
   });
+  await expect(
+    page.getByText("Oops! No articles found. Try another search.", { exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("main article[data-slot='post-card']")).toHaveCount(0);
 });
 
 test("filters posts by category", async ({ page }) => {
@@ -30,11 +34,8 @@ test("filters posts by category", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/\?q=c:Tech$/);
 
-  const metaBelt = page
-    .locator("main ul li article")
-    .first()
-    .locator('[data-pagefind-ignore="all"]');
-  await expect(metaBelt).toContainText("Tech", { timeout: 15000 });
+  const category = page.locator("main ul li article").first().locator('[data-slot="row-category"]');
+  await expect(category).toHaveText("Tech", { timeout: 15000 });
 });
 
 test("filters posts by tag", async ({ page }) => {
@@ -44,9 +45,6 @@ test("filters posts by tag", async ({ page }) => {
 
   await expect(page).toHaveURL(/\/\?q=t:Python$/);
 
-  const metaBelt = page
-    .locator("main ul li article")
-    .first()
-    .locator('[data-pagefind-ignore="all"]');
-  await expect(metaBelt).toContainText("Python", { timeout: 15000 });
+  const tags = page.locator("main ul li article").first().locator('[data-slot="row-tags"]');
+  await expect(tags).toContainText("Python", { timeout: 15000 });
 });

@@ -10,7 +10,8 @@ test("renders the post page for a known post", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(POST_TITLE);
 
   const article = page.locator("article");
-  await expect(article.locator("p").first()).toBeVisible();
-  await expect(article.getByText("Tech", { exact: true })).toBeVisible();
-  await expect(article.getByText("Python", { exact: true })).toBeVisible();
+  const metaBelt = article.locator('[data-slot="meta-belt"]');
+  await expect(metaBelt).toContainText("Tech");
+  await expect(metaBelt).toContainText("Python");
+  await expect(article.locator(".mt-4").locator("p").first()).toBeVisible();
 });
