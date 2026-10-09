@@ -18,9 +18,7 @@ export const pagefindHydrated = writable<boolean>(false);
 export function setupReactiveSearchResult() {
   let pagefind = $state<PagefindInstance | null>(null);
   onMount(async () => {
-    const mod = (await import(
-      "../../../.pagefind-client/pagefind.js"
-    )) as PagefindInstance;
+    const mod = (await import("../../../.pagefind-client/pagefind.js")) as PagefindInstance;
     // The bundled client cannot locate its bundle dir on its own,
     // so point it at the statically placed index data instead.
     await mod.options({ basePath: "/pagefind/", noWorker: true });

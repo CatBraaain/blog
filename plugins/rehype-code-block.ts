@@ -116,9 +116,12 @@ async function getVscodeLangIcons() {
     "https://raw.githubusercontent.com/vscode-icons/vscode-icons/refs/heads/master/src/iconsManifest/supportedExtensions.ts";
   const res = await fetch(url);
   const text = await res.text();
-  const trimmed = `{\n${text
-    .split("\n")
-    .slice(4, -2)
+  // The upstream leading imports are not stable; start after "export const"
+  // and drop the trailing "};" and blank line.
+  const lines = text.split("\n");
+  const start = lines.findIndex((line) => line.startsWith("export const")) + 1;
+  const trimmed = `{\n${lines
+    .slice(start, -2)
     .join("\n")
     .replaceAll(/\/\/.*$/gm, "")}\n}`;
   const iconManifest = load(trimmed) as {
@@ -142,7 +145,11 @@ async function getVscodeLangs() {
     "https://raw.githubusercontent.com/vscode-icons/vscode-icons/refs/heads/master/src/iconsManifest/languages.ts";
   const res = await fetch(url);
   const text = await res.text();
-  const trimmed = `{\n${text.split("\n").slice(3, -2).join("\n")}\n}`;
+  // The upstream leading imports are not stable; start after "export const"
+  // and drop the trailing "} satisfies ...;" and blank line.
+  const lines = text.split("\n");
+  const start = lines.findIndex((line) => line.startsWith("export const")) + 1;
+  const trimmed = `{\n${lines.slice(start, -2).join("\n")}\n}`;
   const languageManifests = load(trimmed) as {
     [id: string]: { ids: string | string[]; knownExtensions?: string[] };
   };
